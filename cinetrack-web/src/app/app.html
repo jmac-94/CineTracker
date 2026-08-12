@@ -1,0 +1,56 @@
+<div class="app">
+  <div class="grid-floor"></div>
+
+  <div class="topbar">
+    @if (auth.authed()) {
+      <button class="link-btn" (click)="auth.logout()">● admin · Salir</button>
+    } @else {
+      <button class="link-btn" (click)="showLogin.set(true)">Entrar</button>
+    }
+  </div>
+
+  <header class="hero">
+    <h1 class="logo">cineTracker</h1>
+    <p class="tagline">Video Club · 1985</p>
+  </header>
+
+  <app-filters
+    [genres]="genres()"
+    [value]="filters()"
+    (filtersChange)="filters.set($event)"
+  />
+
+  @if (loading()) {
+    <p class="muted center">Rebobinando la cinta…</p>
+  }
+  @if (error()) {
+    <p class="error center">{{ error() }}</p>
+  }
+
+  @if (!loading() && !error()) {
+    <main class="grid">
+      @for (m of list(); track m.id) {
+        <app-movie-card [movie]="m" (open)="selected.set(m.id)" />
+      }
+      @if (list().length === 0) {
+        <p class="muted center">No hay películas con esos filtros.</p>
+      }
+    </main>
+  }
+
+  @if (selected() !== null) {
+    <app-movie-modal
+      [id]="selected()!"
+      [authed]="auth.authed()"
+      (requireLogin)="showLogin.set(true)"
+      (close)="selected.set(null)"
+      (changed)="load(filters())"
+    />
+  }
+
+  @if (showLogin()) {
+    <app-login-modal (close)="showLogin.set(false)" (success)="showLogin.set(false)" />
+  }
+
+  <footer class="footer">cineTracker · .NET + Angular · demo synthwave</footer>
+</div>

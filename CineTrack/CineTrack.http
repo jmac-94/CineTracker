@@ -1,0 +1,49 @@
+@CineTrack_HostAddress = http://localhost:5207
+
+### Listar géneros
+GET {{CineTrack_HostAddress}}/api/genres
+Accept: application/json
+
+###
+
+### Listar películas (paginado)
+GET {{CineTrack_HostAddress}}/api/movies?page=1&pageSize=10
+Accept: application/json
+
+###
+
+### Detalle de una película (con reseñas)
+GET {{CineTrack_HostAddress}}/api/movies/1
+Accept: application/json
+
+###
+
+### Crear una película
+POST {{CineTrack_HostAddress}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "The Matrix",
+  "year": 1999,
+  "genreId": 1
+}
+
+###
+
+### Crear una reseña
+POST {{CineTrack_HostAddress}}/api/reviews
+Content-Type: application/json
+
+{
+  "movieId": 1,
+  "rating": 5,
+  "comment": "Excelente película"
+}
+
+###
+
+### Recomendaciones
+GET {{CineTrack_HostAddress}}/api/recommendations?genre=Sci-Fi&minYear=2000&minRating=4&top=5
+Accept: application/json
+
+###
